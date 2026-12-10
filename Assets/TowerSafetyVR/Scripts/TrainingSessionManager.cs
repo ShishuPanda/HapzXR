@@ -52,6 +52,8 @@ namespace TowerSafetyVR
         private const float MistakeCooldownSeconds = 2.0f;
         private GameObject _midLadderFoothold;
         private Behaviour _gravityProvider;
+        private Behaviour _moveProvider;
+        private bool _movementLocked;
 
         private void Awake()
         {
@@ -375,20 +377,34 @@ namespace TowerSafetyVR
 
         private void SetGravityEnabled(bool enabled)
         {
-            if (_gravityProvider == null && xrOriginTransform != null)
+            _movementLocked = !enabled;
+            if (xrOriginTransform != null)
             {
-                foreach (var b in xrOriginTransform.GetComponentsInChildren<Behaviour>(true))
+                if (_gravityProvider == null || _moveProvider == null)
                 {
-                    if (b.GetType().Name == "GravityProvider")
+                    foreach (var b in xrOriginTransform.GetComponentsInChildren<Behaviour>(true))
                     {
-                        _gravityProvider = b;
-                        break;
+                        string typeName = b.GetType().Name;
+                        if (_gravityProvider == null && typeName == "GravityProvider")
+                        {
+                            _gravityProvider = b;
+                        }
+                        else if (_moveProvider == null && (typeName == "DynamicMoveProvider" || typeName == "ContinuousMoveProvider"))
+                        {
+                            _moveProvider = b;
+                        }
                     }
                 }
+                var cc = xrOriginTransform.GetComponent<CharacterController>();
+                if (cc != null) cc.enabled = enabled;
             }
             if (_gravityProvider != null)
             {
                 _gravityProvider.enabled = enabled;
+            }
+            if (_moveProvider != null)
+            {
+                _moveProvider.enabled = enabled;
             }
         }
 
@@ -408,7 +424,7 @@ namespace TowerSafetyVR
         {
             if (cc != null) cc.enabled = false;
             xrOriginTransform.position = targetPos;
-            if (cc != null) cc.enabled = true;
+            if (cc != null && !_movementLocked) cc.enabled = true;
         }
 
         public void NotifyReachedUpperPlatform()
