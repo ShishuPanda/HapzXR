@@ -21,6 +21,7 @@ namespace TowerSafetyVR
         [Header("Scene References")]
         [SerializeField] private Transform xrOriginTransform;
         [SerializeField] private Transform startSpawnPoint;
+        [SerializeField] private Transform upperPlatformSpawnPoint;
         [SerializeField] private LanyardTieOffSystem lanyardSystem;
         [SerializeField] private GameObject rfHazardConeObject;
         [SerializeField] private Renderer rfHazardConeRenderer;
@@ -361,7 +362,10 @@ namespace TowerSafetyVR
                 {
                     _midLadderFoothold.SetActive(false);
                 }
-                MoveRigSafely(cc, new Vector3(0f, 5.15f, 1.35f));
+                Vector3 topPos = upperPlatformSpawnPoint != null
+                    ? upperPlatformSpawnPoint.position
+                    : new Vector3(0f, 5.15f, 1.35f);
+                MoveRigSafely(cc, topPos);
                 Checklist.OnUpperPlatform = true;
                 PlayPositive();
                 RaiseFeedback("Arrived on Upper Platform", "Clip a lanyard to the Top Anchor, stay behind the Sector Antenna, and begin LOTO!", true);
