@@ -1,0 +1,72 @@
+﻿HapzXR AR/VR Developer Assignment: Tower Climber Safety VR
+Overview
+Build a short VR safety training prototype for telecom tower climbers in India, and show us exactly how you got there. Plan for 3 to 4 hours of work. Send it within 48 hours of receiving our email.
+At HapzXR we build VR safety training for construction and infrastructure teams, for tasks like working at height and confined space entry. This task is close to our real work. We care more about your research, judgment and how you use AI than about polish.
+The brief
+An Indian telecom infrastructure company wants VR training for technicians who climb cellular towers, both ground towers and rooftop sites, for installation and maintenance. New climbers should practise the riskiest parts of the job in VR before they climb a real tower.
+The research is part of the task. We have deliberately not listed the hazards. Find out what actually goes wrong for tower climbers in India, and what they must learn before they climb. Keep it short and cite your sources.
+Your project scope should answer:
+* Who is the trainee, and what do they already know?
+* Which 3 risks did you choose to train, and why those?
+* What must the trainee do correctly in your sim?
+* How does the sim decide pass or fail?
+What to build
+Build one short training scenario of 2 to 5 minutes. This is a vertical slice, not a full product.
+Must have
+1. A tower or rooftop working-at-height scene in Unity. Greybox or free assets are fine; credit any assets you use.
+2. At least 3 training steps the trainee must do in the right order, based on your research.
+3. Feedback on mistakes. When the trainee does something unsafe, the sim reacts and says why.
+4. A clear end: pass or fail, or a score summary.
+Platform
+* Unity 2022 LTS or Unity 6, with the XR Interaction Toolkit.
+* A Meta Quest build is preferred. No headset? Use the XR Device Simulator and record on desktop.
+Nice to have, only if time allows
+* Voice or text instructions for the trainee.
+* A guided mode and a test mode using the same scene.
+* A simple log of the trainee's mistakes.
+Out of scope: high-quality art, multiplayer, menus and login.
+Do not spend more than 4 hours. If you run out of time, stop and tell us what you would build next.
+What to send
+Reply to our email with these within 48 hours. Use the subject line "Assignment: [Your name], Tower Climber VR".
+#
+	Deliverable
+	What it should contain
+	Format
+	1
+	Demo video
+	A 2 to 5 minute recording of the sim, with short voice or captions on what is happening
+	MP4 file, or an unlisted YouTube or Google Drive link
+	2
+	Project document
+	Project scope (trainee, 3 risks and why, training steps, pass or fail logic, what you cut, research sources), the full prompt transcript, and a rough time log
+	PDF or Google Doc
+	3
+	Source code (optional)
+	The Unity project, if it is easy to share
+	GitHub link or zip
+	In the prompt transcript, list every prompt you gave any AI tool, in order. Name the tool for each one. Add a one-line note on what you kept or changed from its answer.
+Using AI
+AI tools are allowed and expected. We want to see how you use them for research, design and code.
+* Log every prompt, including the ones that did not work. Copy or export the full chat; screenshots are fine if you cannot export.
+* Do not clean up or rewrite prompts after the fact. We would rather see the real process.
+* Point out at least one place where the AI was wrong or unhelpful, and what you did instead.
+* Code and assets must be your own or properly licensed. Credit anything you did not make.
+How we will review it
+Area
+	Weight
+	What we look for
+	Research and training design
+	30%
+	Real risks tower climbers face in India, a sensible choice of what to train, cited sources
+	Working prototype
+	30%
+	It runs, the steps work in order, mistakes get clear feedback, there is a clear end
+	Use of AI
+	20%
+	Clear prompts, good judgment, AI mistakes caught, an honest transcript
+	Scope and communication
+	20%
+	A realistic scope for 4 hours, a clear doc and video, a short note on what comes next
+	If your work is shortlisted, you will walk us through it on a 30 minute call.
+If anything is unclear, reply to the email and ask.
+Team HapzXR
